@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyCal 利用規約</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF5;
+    --surface: #F1F6F1;
+    --surface-border: #DCE6DD;
+    --text: #1C2620;
+    --text-muted: #5B6B60;
+    --accent: #2F7A4F;
+    --accent-soft: #E4F0E6;
+    --accent-contrast: #FBFAF5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121814;
+      --surface: #1A2119;
+      --surface-border: #2B342A;
+      --text: #EDF3EB;
+      --text-muted: #9BAAA0;
+      --accent: #6FCB8F;
+      --accent-soft: #22301F;
+      --accent-contrast: #0F1710;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121814;
+    --surface: #1A2119;
+    --surface-border: #2B342A;
+    --text: #EDF3EB;
+    --text-muted: #9BAAA0;
+    --accent: #6FCB8F;
+    --accent-soft: #22301F;
+    --accent-contrast: #0F1710;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Manrope", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4.5vw, 2.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 18px 0 14px;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 54ch;
+    margin: 0 0 44px;
+  }
+
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin: 0 0 20px;
+  }
+
+  section + section { margin-top: 48px; }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 4px 20px;
+    transition: border-color 0.15s ease;
+  }
+
+  details[open] { border-color: var(--accent); }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .chev {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .chev { transform: rotate(45deg); }
+
+  .faq p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    max-width: 62ch;
+  }
+
+  .contact {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 28px 28px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .contact-text h2 { margin-bottom: 6px; }
+  .contact-text p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--surface-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details, .chev { transition: none; }
+  }
+</style>
+<style>section + section { margin-top: 32px; } section a { color: var(--accent); overflow-wrap: anywhere; } .date { color: var(--text-muted); font-size: 0.95rem; }</style>
+</head>
+<body>
+
+<div class="wrap">
+  <span class="eyebrow" lang="en"><span class="mark"></span>Android</span>
+  <h1>MyCal 利用規約</h1>
+  <p class="date">発効日：2027年1月2日</p>
+  <p class="lede">この規約は、Google PlayからMyCalをダウンロードして利用する場合に適用されます。MyCalを利用すると、この規約に同意したことになります。同意いただけない場合は、アプリを利用しないでください。</p>
+
+  <section>
+    <h2>1. 提供者</h2>
+    <p>MyCalは、トルコ在住の個人開発者Rutkay Aziz Aksuが提供しています。iPhone版にはAppleの標準使用許諾契約が適用されます：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a></p>
+  </section>
+  <section>
+    <h2>2. 年齢とアカウント</h2>
+    <p>MyCalを利用できるのは13歳以上の方です。お住まいの国で未成年の方は、保護者の許可を得てアプリを利用し、購入してください。</p>
+    <p>正しいアカウント情報を入力し、パスワードを他人に教えないでください。不正に使われていると思われる場合はご連絡ください。</p>
+  </section>
+  <section>
+    <h2>3. 健康に関する注意</h2>
+    <p>MyCalは医療機器ではなく、医学的な助言を行うものでもありません。カロリー、マクロ、目標、スポーツ、生理周期、妊娠に関する情報は一般的な参考情報です。診断、治療、避妊の目的で使わないでください。</p>
+    <p>妊娠中の方、持病や摂食障害の経験がある方、薬を服用中の方は、食生活を変える前に医師または管理栄養士に相談してください。緊急時はお住まいの地域の緊急通報番号に電話してください。</p>
+  </section>
+  <section>
+    <h2>4. AIの結果</h2>
+    <p>写真、音声、メニュー、ラベルの分析とアシスタントの回答は、AIによる推定であり、誤っていることがあります。アレルギーのある方は、原材料の判断に使わず、パッケージを確認し、調理した人に確認してください。</p>
+  </section>
+  <section>
+    <h2>5. 定期購入</h2>
+    <p>基本機能は無料です。MyCal Plus、ファミリープラン、トレーナープランは有料の定期購入です。料金、期間、無料体験の有無は購入前に表示され、料金はGoogleがGoogle Playアカウントに請求します。</p>
+    <p>定期購入は、解約するまで各期間の終わりに自動更新されます。無料体験は、終了前に解約しないと有料の定期購入に切り替わります。Google Play &gt; プロフィール &gt; お支払いと定期購入 &gt; 定期購入 からいつでも解約でき、支払い済みの期間が終わるまで利用できます。</p>
+    <p>アプリやMyCalアカウントを削除しても定期購入は解約されません。Google Playで別途解約してください。料金が変わる場合は、Google Playのルールに従って事前にお知らせします。</p>
+  </section>
+  <section>
+    <h2>6. 返金</h2>
+    <p>返金はGoogle Playから申請でき、Googleの返金ルールが適用されます。問題があるときは私たちにもご連絡ください。お住まいの国の消費者法に基づく撤回や返金の権利は影響を受けません。</p>
+  </section>
+  <section>
+    <h2>7. 専門家との契約</h2>
+    <p>アプリ内のトレーナーや管理栄養士は独立して活動しており、MyCalの従業員ではありません。提供するサービスの責任は本人が負います。料金は専門家に直接支払います。MyCalはこの支払いを受け取ったり預かったりせず、手数料も取りません。</p>
+    <p>支払う前に専門家のプロフィールを確認してください。問題があればアプリ内の「報告」からお知らせください。内容を確認し、必要に応じてその専門家をアプリから削除します。</p>
+  </section>
+  <section>
+    <h2>8. 投稿と行動のルール</h2>
+    <p>共有した写真、文章、メッセージはあなたのものです。アプリを動かすために、それらを保存、処理し、あなたが選んだ相手に表示することだけを許可していただきます。コンテンツを削除すると、この許可は終了します。</p>
+    <p>嫌がらせやなりすましをしたり、違法なもの、差別的なもの、性的なもの、他人の権利を侵害するものを共有したりしないでください。アプリへの不正侵入、他人のデータへのアクセス、データの大量取得、ランキングでの不正もしないでください。</p>
+    <p>コンテンツの報告や利用者のブロックができます。ルールに違反するコンテンツは削除することがあります。</p>
+  </section>
+  <section>
+    <h2>9. MyCalコインと特典</h2>
+    <p>MyCalコイン、バッジ、ポイントはアプリ内でのみ使えます。金銭的価値はなく、換金、販売、譲渡はできません。</p>
+  </section>
+  <section>
+    <h2>10. アカウントの終了</h2>
+    <p>アプリの「設定 &gt; アカウントを削除」から、いつでもアカウントを完全に削除できます。この規約に重大または繰り返し違反したアカウントは、停止または終了することがあります。可能な場合は事前に理由をお知らせし、ご連絡いただければ異議を申し立てることができます。</p>
+  </section>
+  <section>
+    <h2>11. サービスと責任</h2>
+    <p>アプリが正しく動くよう努めていますが、中断や誤りがまったくないことは約束できません。機能は変更または終了することがあります。お支払い済みのサービスが大きく減った場合、法律上の権利はそのまま残ります。</p>
+    <p>法律が認める範囲で、予見できない間接的な損害について責任を負いません。この規約は、故意、重大な過失、死亡、身体の傷害に対する責任や、法律上放棄できない消費者の権利を制限するものではありません。</p>
+  </section>
+  <section>
+    <h2>12. 準拠法と紛争</h2>
+    <p>この規約にはトルコ共和国の法律が適用されます。他の国にお住まいの消費者には、その国の強行的な消費者保護規定も適用され、その国の裁判所に訴えることができます。</p>
+  </section>
+  <section>
+    <h2>13. 変更</h2>
+    <p>この規約は更新されることがあります。重要な変更は、発効前にアプリ内でお知らせします。翻訳とトルコ語の本文が異なる場合は、法律が認める範囲でトルコ語の本文が優先します。</p>
+  </section>
+
+  <footer>
+    <span>MyCal · <a href="privacy-policy.html" style="color:inherit">プライバシーポリシー</a></span>
+    <span>お問い合わせ: <a href="mailto:mycalfitt@gmail.com" style="color:inherit">mycalfitt@gmail.com</a></span>
+  </footer>
+  <footer style="border-top:0;padding-top:8px"><span><a href="terms.html" hreflang="tr" style="color:inherit">Türkçe</a> · <a href="terms-en.html" hreflang="en" style="color:inherit">English</a> · <a href="terms-de.html" hreflang="de" style="color:inherit">Deutsch</a> · <a href="terms-fr.html" hreflang="fr" style="color:inherit">Français</a> · <strong>日本語</strong> · <a href="terms-ko.html" hreflang="ko" style="color:inherit">한국어</a></span></footer>
+</div>
+
+</body>
+</html>

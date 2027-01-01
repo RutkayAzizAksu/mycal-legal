@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditions d’utilisation de MyCal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF5;
+    --surface: #F1F6F1;
+    --surface-border: #DCE6DD;
+    --text: #1C2620;
+    --text-muted: #5B6B60;
+    --accent: #2F7A4F;
+    --accent-soft: #E4F0E6;
+    --accent-contrast: #FBFAF5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121814;
+      --surface: #1A2119;
+      --surface-border: #2B342A;
+      --text: #EDF3EB;
+      --text-muted: #9BAAA0;
+      --accent: #6FCB8F;
+      --accent-soft: #22301F;
+      --accent-contrast: #0F1710;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121814;
+    --surface: #1A2119;
+    --surface-border: #2B342A;
+    --text: #EDF3EB;
+    --text-muted: #9BAAA0;
+    --accent: #6FCB8F;
+    --accent-soft: #22301F;
+    --accent-contrast: #0F1710;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Manrope", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4.5vw, 2.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 18px 0 14px;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 54ch;
+    margin: 0 0 44px;
+  }
+
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin: 0 0 20px;
+  }
+
+  section + section { margin-top: 48px; }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 4px 20px;
+    transition: border-color 0.15s ease;
+  }
+
+  details[open] { border-color: var(--accent); }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .chev {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .chev { transform: rotate(45deg); }
+
+  .faq p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    max-width: 62ch;
+  }
+
+  .contact {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 28px 28px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .contact-text h2 { margin-bottom: 6px; }
+  .contact-text p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--surface-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details, .chev { transition: none; }
+  }
+</style>
+<style>section + section { margin-top: 32px; } section a { color: var(--accent); overflow-wrap: anywhere; } .date { color: var(--text-muted); font-size: 0.95rem; }</style>
+</head>
+<body>
+
+<div class="wrap">
+  <span class="eyebrow" lang="en"><span class="mark"></span>Android</span>
+  <h1>Conditions d’utilisation de MyCal</h1>
+  <p class="date">En vigueur depuis le 2 janvier 2027</p>
+  <p class="lede">Ces conditions s’appliquent lorsque tu télécharges MyCal sur Google Play et que tu l’utilises. En utilisant MyCal, tu les acceptes ; si tu n’es pas d’accord, n’utilise pas l’application.</p>
+
+  <section>
+    <h2>1. Qui propose MyCal ?</h2>
+    <p>MyCal est proposé par Rutkay Aziz Aksu, développeur indépendant établi en Turquie. La version iPhone est soumise au contrat de licence standard d’Apple : <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a>.</p>
+  </section>
+  <section>
+    <h2>2. Âge et compte</h2>
+    <p>Tu dois avoir au moins 13 ans pour utiliser MyCal. Si tu n’es pas encore majeur dans ton pays, utilise l’application et fais des achats uniquement avec l’accord d’un parent ou tuteur.</p>
+    <p>Donne des informations de compte exactes et ne partage pas ton mot de passe. Écris-nous si tu penses que quelqu’un utilise ton compte sans autorisation.</p>
+  </section>
+  <section>
+    <h2>3. Avertissement santé</h2>
+    <p>MyCal n’est pas un dispositif médical et ne donne pas d’avis médical. Les informations sur les calories, les macros, les objectifs, le sport, le cycle et la grossesse sont données à titre général. Ne les utilise pas pour un diagnostic, un traitement ou la contraception.</p>
+    <p>Si tu es enceinte, si tu as une maladie chronique ou des antécédents de trouble alimentaire, ou si tu prends des médicaments, parle à ton médecin ou diététicien avant de changer ton alimentation. En cas d’urgence, appelle le numéro d’urgence local.</p>
+  </section>
+  <section>
+    <h2>4. Résultats de l’IA</h2>
+    <p>Les analyses de photos, de voix, de menus et d’étiquettes ainsi que les réponses de l’assistant sont des estimations produites par une IA et peuvent être fausses. En cas d’allergie, ne t’y fie pas pour les ingrédients : vérifie l’emballage et demande à la personne qui a préparé le plat.</p>
+  </section>
+  <section>
+    <h2>5. Abonnements</h2>
+    <p>Les fonctions de base sont gratuites. MyCal Plus, le forfait famille et le forfait coach sont des abonnements payants. Le prix, la durée et l’éventuel essai sont affichés avant l’achat ; Google débite ton compte Google Play.</p>
+    <p>Un abonnement se renouvelle automatiquement à la fin de chaque période jusqu’à ce que tu le résilies. Un essai gratuit devient payant si tu ne le résilies pas avant sa fin. Tu peux résilier à tout moment dans Google Play &gt; Profil &gt; Paiements et abonnements &gt; Abonnements, et tu gardes l’accès jusqu’à la fin de la période payée.</p>
+    <p>Supprimer l’application ou ton compte MyCal ne résilie pas ton abonnement ; résilie-le séparément dans Google Play. En cas de changement de prix, tu es prévenu à l’avance selon les règles de Google Play.</p>
+  </section>
+  <section>
+    <h2>6. Remboursements</h2>
+    <p>Tu peux demander un remboursement via Google Play, qui applique ses propres règles. Tu peux aussi nous écrire en cas de problème. Tes droits de rétractation et de remboursement prévus par le droit de la consommation de ton pays restent intacts.</p>
+  </section>
+  <section>
+    <h2>7. Travailler avec des experts</h2>
+    <p>Les coachs et diététiciens présents dans l’application travaillent de façon indépendante et ne sont pas employés par MyCal. Ils sont responsables du service qu’ils fournissent. Tu paies l’expert directement ; MyCal ne reçoit pas et ne conserve pas ce paiement, et ne prend aucune commission.</p>
+    <p>Consulte le profil de l’expert avant de payer. En cas de problème, utilise « Signaler » dans l’application ; nous examinons le cas et retirons l’expert si nécessaire.</p>
+  </section>
+  <section>
+    <h2>8. Tes contenus et ta conduite</h2>
+    <p>Les photos, textes et messages que tu partages t’appartiennent. Tu nous autorises seulement à les stocker, à les traiter et à les montrer aux personnes que tu choisis, pour faire fonctionner l’application. Cette autorisation prend fin quand tu supprimes le contenu.</p>
+    <p>Ne harcèle personne, n’usurpe pas une identité et ne partage pas de contenu illégal, haineux, sexuel ou portant atteinte aux droits d’autrui. N’essaie pas de pirater l’application, d’accéder aux données d’autres personnes, d’extraire des données en masse ou de tricher dans les classements.</p>
+    <p>Tu peux signaler un contenu et bloquer des utilisateurs. Nous pouvons retirer les contenus qui enfreignent ces règles.</p>
+  </section>
+  <section>
+    <h2>9. MyCal Coins et récompenses</h2>
+    <p>Les MyCal Coins, badges et points ne servent que dans l’application. Ils n’ont aucune valeur monétaire et ne peuvent être ni échangés contre de l’argent, ni vendus, ni transférés.</p>
+  </section>
+  <section>
+    <h2>10. Fermeture du compte</h2>
+    <p>Tu peux supprimer définitivement ton compte à tout moment dans l’application, sous Réglages &gt; Supprimer le compte. Nous pouvons suspendre ou fermer les comptes qui enfreignent ces conditions de façon grave ou répétée. Si possible, nous t’en donnons d’abord la raison et tu peux contester en nous écrivant.</p>
+  </section>
+  <section>
+    <h2>11. Service et responsabilité</h2>
+    <p>Nous veillons au bon fonctionnement et à l’exactitude de l’application, mais nous ne pouvons pas promettre qu’elle sera toujours disponible et sans erreur. Des fonctions peuvent changer ou disparaître. Si un service payé est nettement réduit, tes droits légaux sont conservés.</p>
+    <p>Dans la mesure permise par la loi, nous ne répondons pas des dommages indirects imprévisibles. Rien dans ces conditions ne limite notre responsabilité en cas de faute intentionnelle, de faute lourde, de décès ou de dommage corporel, ni les droits des consommateurs auxquels la loi ne permet pas de renoncer.</p>
+  </section>
+  <section>
+    <h2>12. Droit applicable et litiges</h2>
+    <p>Ces conditions sont régies par le droit de la République de Turquie. Si tu es un consommateur vivant dans un autre pays, les règles impératives qui t’y protègent s’appliquent aussi et tu peux y saisir la justice.</p>
+  </section>
+  <section>
+    <h2>13. Modifications</h2>
+    <p>Nous pouvons mettre à jour ces conditions. Nous te prévenons dans l’application avant l’entrée en vigueur d’un changement important. Si une traduction diffère du texte turc, le texte turc s’applique dans la mesure permise par la loi.</p>
+  </section>
+
+  <footer>
+    <span>MyCal · <a href="privacy-policy.html" style="color:inherit">Politique de confidentialité</a></span>
+    <span>Contact: <a href="mailto:mycalfitt@gmail.com" style="color:inherit">mycalfitt@gmail.com</a></span>
+  </footer>
+  <footer style="border-top:0;padding-top:8px"><span><a href="terms.html" hreflang="tr" style="color:inherit">Türkçe</a> · <a href="terms-en.html" hreflang="en" style="color:inherit">English</a> · <a href="terms-de.html" hreflang="de" style="color:inherit">Deutsch</a> · <strong>Français</strong> · <a href="terms-ja.html" hreflang="ja" style="color:inherit">日本語</a> · <a href="terms-ko.html" hreflang="ko" style="color:inherit">한국어</a></span></footer>
+</div>
+
+</body>
+</html>

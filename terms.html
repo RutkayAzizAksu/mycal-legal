@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyCal Kullanım Koşulları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF5;
+    --surface: #F1F6F1;
+    --surface-border: #DCE6DD;
+    --text: #1C2620;
+    --text-muted: #5B6B60;
+    --accent: #2F7A4F;
+    --accent-soft: #E4F0E6;
+    --accent-contrast: #FBFAF5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121814;
+      --surface: #1A2119;
+      --surface-border: #2B342A;
+      --text: #EDF3EB;
+      --text-muted: #9BAAA0;
+      --accent: #6FCB8F;
+      --accent-soft: #22301F;
+      --accent-contrast: #0F1710;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121814;
+    --surface: #1A2119;
+    --surface-border: #2B342A;
+    --text: #EDF3EB;
+    --text-muted: #9BAAA0;
+    --accent: #6FCB8F;
+    --accent-soft: #22301F;
+    --accent-contrast: #0F1710;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Manrope", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4.5vw, 2.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 18px 0 14px;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 54ch;
+    margin: 0 0 44px;
+  }
+
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin: 0 0 20px;
+  }
+
+  section + section { margin-top: 48px; }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 4px 20px;
+    transition: border-color 0.15s ease;
+  }
+
+  details[open] { border-color: var(--accent); }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .chev {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .chev { transform: rotate(45deg); }
+
+  .faq p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    max-width: 62ch;
+  }
+
+  .contact {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 28px 28px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .contact-text h2 { margin-bottom: 6px; }
+  .contact-text p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--surface-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details, .chev { transition: none; }
+  }
+</style>
+<style>section + section { margin-top: 32px; } section a { color: var(--accent); overflow-wrap: anywhere; } .date { color: var(--text-muted); font-size: 0.95rem; }</style>
+</head>
+<body>
+
+<div class="wrap">
+  <span class="eyebrow" lang="en"><span class="mark"></span>Android</span>
+  <h1>MyCal Kullanım Koşulları</h1>
+  <p class="date">Yürürlük tarihi: 2 Ocak 2027</p>
+  <p class="lede">Bu koşullar, MyCal’i Google Play’den indirip kullandığında geçerlidir. MyCal’i kullanarak bu koşulları kabul edersin; kabul etmiyorsan uygulamayı kullanma.</p>
+
+  <section>
+    <h2>1. MyCal’i kim sunuyor?</h2>
+    <p>MyCal, Türkiye’de yaşayan bağımsız geliştirici Rutkay Aziz Aksu tarafından sunulur. iPhone sürümünde Apple’ın standart lisans sözleşmesi geçerlidir: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a>.</p>
+  </section>
+  <section>
+    <h2>2. Yaş ve hesap</h2>
+    <p>MyCal’i kullanmak için en az 13 yaşında olmalısın. Yaşadığın ülkede reşit sayılmıyorsan uygulamayı ve satın almaları velinin izniyle kullan.</p>
+    <p>Hesap bilgilerini doğru gir, şifreni kimseyle paylaşma. Hesabının izinsiz kullanıldığını düşünürsen bize yaz.</p>
+  </section>
+  <section>
+    <h2>3. Sağlık uyarısı</h2>
+    <p>MyCal tıbbi cihaz değildir ve tıbbi tavsiye vermez. Kalori, makro, hedef, spor, döngü ve gebelik bilgileri genel bilgilendirme içindir; teşhis, tedavi ya da doğum kontrolü için kullanılamaz.</p>
+    <p>Hamileysen, kronik bir hastalığın ya da yeme bozukluğu öykün varsa veya ilaç kullanıyorsan beslenmeni değiştirmeden önce doktoruna ya da diyetisyenine danış. Acil durumda bulunduğun ülkenin acil yardım numarasını ara.</p>
+  </section>
+  <section>
+    <h2>4. Yapay zekâ sonuçları</h2>
+    <p>Fotoğraf, ses, menü ve etiket analizleri ile asistanın yanıtları yapay zekâyla üretilen tahminlerdir; yanlış olabilir. Özellikle alerjin varsa içeriği bu sonuçlara göre değerlendirme, ambalajı ve yemeği hazırlayanı esas al.</p>
+  </section>
+  <section>
+    <h2>5. Abonelikler</h2>
+    <p>Uygulamanın temel özellikleri ücretsizdir. MyCal Plus, aile paketi ve eğitmen paketi ücretli aboneliktir. Fiyatı, süresi ve varsa deneme süresi satın almadan önce ekranda gösterilir; ödemeyi Google Play hesabından Google alır.</p>
+    <p>Abonelik, iptal edene kadar her dönem sonunda kendiliğinden yenilenir. Ücretsiz deneme, bitmeden iptal etmezsen ücretli aboneliğe döner. Google Play &gt; Profil &gt; Ödemeler ve abonelikler &gt; Abonelikler bölümünden istediğin an iptal edebilirsin; ödediğin dönemin sonuna kadar kullanmaya devam edersin.</p>
+    <p>Uygulamayı ya da MyCal hesabını silmek aboneliğini iptal etmez; onu Google Play’den ayrıca iptal et. Fiyat değişirse Google Play’in kurallarına göre önceden haber verilir.</p>
+  </section>
+  <section>
+    <h2>6. İade</h2>
+    <p>İade isteklerini Google Play üzerinden yapabilirsin; Google kendi iade kurallarını uygular. Sorun yaşarsan bize de yazabilirsin. Yaşadığın ülkenin tüketici kanunlarından doğan cayma ve iade hakların saklıdır.</p>
+  </section>
+  <section>
+    <h2>7. Uzmanlarla çalışma</h2>
+    <p>Uygulamadaki eğitmen ve diyetisyenler bağımsız çalışır, MyCal’in çalışanı değildir. Verdikleri hizmetten kendileri sorumludur. Hizmet ücretini doğrudan uzmana ödersin; MyCal bu ödemeyi almaz, tutmaz ve komisyon kesmez.</p>
+    <p>Ödemeden önce uzmanın profilini incele. Sorun yaşarsan uygulamadaki “Şikayet et” ile bildir; inceleriz ve gerekirse uzmanı uygulamadan çıkarırız.</p>
+  </section>
+  <section>
+    <h2>8. Paylaştıkların ve davranış kuralları</h2>
+    <p>Paylaştığın fotoğraf, yazı ve mesajlar sana aittir. Bize yalnızca bunları uygulamayı çalıştırmak için saklama, işleme ve seçtiğin kişilere gösterme izni verirsin. İçeriğini sildiğinde bu izin sona erer.</p>
+    <p>Başkalarını taciz etme, başkasının kimliğine bürünme; yasa dışı, nefret içeren, cinsel ya da başkasının haklarını ihlal eden içerik paylaşma. Uygulamayı kırmaya, başkalarının verisine erişmeye, verileri toplu olarak çekmeye ya da sıralamalarda hile yapmaya çalışma.</p>
+    <p>Uygunsuz içeriği bildirebilir, kullanıcıları engelleyebilirsin. Kuralları çiğneyen içeriği kaldırabiliriz.</p>
+  </section>
+  <section>
+    <h2>9. MyCal Coin ve ödüller</h2>
+    <p>MyCal Coin, rozet ve puanlar yalnızca uygulama içinde kullanılır. Para değeri yoktur; paraya çevrilemez, satılamaz ve devredilemez.</p>
+  </section>
+  <section>
+    <h2>10. Hesabın kapatılması</h2>
+    <p>Hesabını istediğin an uygulamadaki Ayarlar &gt; Hesabı Sil bölümünden kalıcı olarak silebilirsin. Bu koşulları ciddi ya da tekrarlayan biçimde çiğneyen hesapları askıya alabilir veya kapatabiliriz; mümkün olduğunda önce nedenini bildiririz ve bize yazarak itiraz edebilirsin.</p>
+  </section>
+  <section>
+    <h2>11. Hizmet ve sorumluluk</h2>
+    <p>Uygulamayı çalışır ve doğru tutmak için özen gösteririz; kesintisiz ya da hatasız olacağına söz veremeyiz. Özellikler değişebilir veya kaldırılabilir. Ücretini ödediğin bir hizmet önemli ölçüde azalırsa yasal hakların saklıdır.</p>
+    <p>Kanunun izin verdiği ölçüde, öngörülemeyen dolaylı zararlardan sorumlu değiliz. Bu koşullardaki hiçbir hüküm kasıt, ağır kusur, ölüm ya da bedensel zarar için sorumluluğumuzu veya kanunun vazgeçilemez saydığı tüketici haklarını kaldırmaz.</p>
+  </section>
+  <section>
+    <h2>12. Hukuk ve uyuşmazlıklar</h2>
+    <p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Başka bir ülkede yaşayan bir tüketiciysen, o ülkenin seni koruyan emredici kuralları da geçerlidir ve orada dava açabilirsin. Türkiye’de tüketici hakem heyetlerine ve tüketici mahkemelerine başvurabilirsin.</p>
+  </section>
+  <section>
+    <h2>13. Değişiklikler</h2>
+    <p>Bu koşulları güncelleyebiliriz. Önemli bir değişiklik olursa yürürlüğe girmeden önce uygulamada haber veririz. Çevirilerle Türkçe metin arasında fark olursa, kanunun izin verdiği ölçüde Türkçe metin geçerlidir.</p>
+  </section>
+
+  <footer>
+    <span>MyCal · <a href="privacy-policy.html" style="color:inherit">Gizlilik Politikası</a></span>
+    <span>İletişim: <a href="mailto:mycalfitt@gmail.com" style="color:inherit">mycalfitt@gmail.com</a></span>
+  </footer>
+  <footer style="border-top:0;padding-top:8px"><span><strong>Türkçe</strong> · <a href="terms-en.html" hreflang="en" style="color:inherit">English</a> · <a href="terms-de.html" hreflang="de" style="color:inherit">Deutsch</a> · <a href="terms-fr.html" hreflang="fr" style="color:inherit">Français</a> · <a href="terms-ja.html" hreflang="ja" style="color:inherit">日本語</a> · <a href="terms-ko.html" hreflang="ko" style="color:inherit">한국어</a></span></footer>
+</div>
+
+</body>
+</html>
