@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyCal hesap silme / Delete your MyCal account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF5;
+    --surface: #F1F6F1;
+    --surface-border: #DCE6DD;
+    --text: #1C2620;
+    --text-muted: #5B6B60;
+    --accent: #2F7A4F;
+    --accent-soft: #E4F0E6;
+    --accent-contrast: #FBFAF5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121814;
+      --surface: #1A2119;
+      --surface-border: #2B342A;
+      --text: #EDF3EB;
+      --text-muted: #9BAAA0;
+      --accent: #6FCB8F;
+      --accent-soft: #22301F;
+      --accent-contrast: #0F1710;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121814;
+    --surface: #1A2119;
+    --surface-border: #2B342A;
+    --text: #EDF3EB;
+    --text-muted: #9BAAA0;
+    --accent: #6FCB8F;
+    --accent-soft: #22301F;
+    --accent-contrast: #0F1710;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Manrope", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4.5vw, 2.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 18px 0 14px;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 54ch;
+    margin: 0 0 44px;
+  }
+
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin: 0 0 20px;
+  }
+
+  section + section { margin-top: 48px; }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 4px 20px;
+    transition: border-color 0.15s ease;
+  }
+
+  details[open] { border-color: var(--accent); }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .chev {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .chev { transform: rotate(45deg); }
+
+  .faq p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    max-width: 62ch;
+  }
+
+  .contact {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 28px 28px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .contact-text h2 { margin-bottom: 6px; }
+  .contact-text p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--surface-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details, .chev { transition: none; }
+  }
+</style>
+<style>section + section { margin-top: 32px; } section a { color: var(--accent); overflow-wrap: anywhere; } .date { color: var(--text-muted); font-size: 0.95rem; }</style>
+</head>
+<body>
+
+<div class="wrap">
+  <span class="eyebrow"><span class="mark"></span>MyCal</span>
+  <h1>MyCal hesabını sil</h1>
+  <p class="date">Geliştirici: Rutkay Aziz Aksu · <a href="#en" style="color:inherit">English</a></p>
+  <p class="lede">MyCal: AI Kalori Sayacı hesabını ve verilerini istediğin zaman kalıcı olarak silebilirsin. Uygulama telefonunda kurulu olmasa da talep gönderebilirsin.</p>
+
+  <section>
+    <h2>Uygulama olmadan, e-postayla</h2>
+    <p><a href="mailto:mycalfitt@gmail.com?subject=MyCal%20hesap%20silme%20talebi&amp;body=MyCal%20hesab%C4%B1m%C4%B1%20ve%20verilerimi%20silin.%20Hesab%C4%B1ma%20kay%C4%B1tl%C4%B1%20e-posta%3A%20">mycalfitt@gmail.com</a> adresine, MyCal hesabına kayıtlı e-posta adresinden “hesabımı silin” yaz. Başka bir adresten yazarsan hesabın sana ait olduğunu doğrulamamız gerekir. Şifreni gönderme, biz de istemeyiz. Talepler en geç 30 gün içinde tamamlanır.</p>
+  </section>
+  <section>
+    <h2>Uygulamadan, hemen</h2>
+    <p>MyCal’da Ayarlar &gt; Hesabı Sil yolunu izle ve onayla. Silme hemen yapılır ve geri alınamaz.</p>
+  </section>
+  <section>
+    <h2>Neler silinir?</h2>
+    <p>Profilin ve e-posta adresin; öğün, su, kilo ve ölçü kayıtların; döngü ve gebelik kayıtların; antrenman, adım ve yarışma verilerin; fotoğrafların, ses kayıtların, mesajların ve paylaşımların.</p>
+  </section>
+  <section>
+    <h2>Neler kalabilir?</h2>
+    <p>Ortak besin listesine eklediğin besinler, kimin eklediği bilgisi kaldırılarak kalabilir; seninle ilişkilendirilemez. Ödeme kayıtlarını satın aldığın mağaza (Google Play veya App Store) kendi kurallarına göre saklar. Health Connect’e yazılan kayıtları Health Connect uygulamasından silebilirsin.</p>
+  </section>
+  <section>
+    <h2>Aboneliğin varsa</h2>
+    <p>Hesabı silmek aboneliği iptal etmez. Ücret alınmaması için önce iptal et: Android’de Google Play &gt; Profil &gt; Ödemeler ve abonelikler &gt; Abonelikler, iPhone’da Ayarlar &gt; adın &gt; Abonelikler.</p>
+  </section>
+
+  <div lang="en" id="en" style="margin-top:72px">
+  <h1>Delete your MyCal account</h1>
+  <p class="lede">You can permanently delete your MyCal: AI Calorie Counter account and data at any time. You can ask for it even if the app is not installed.</p>
+  <section>
+    <h2>Without the app, by e-mail</h2>
+    <p>Write “delete my account” to <a href="mailto:mycalfitt@gmail.com?subject=MyCal%20account%20deletion%20request&amp;body=Please%20delete%20my%20MyCal%20account%20and%20data.%20E-mail%20on%20my%20account%3A%20">mycalfitt@gmail.com</a> from the e-mail address on your MyCal account. If you write from another address, we need to check that the account is yours. Do not send your password; we never ask for it. Requests are completed within 30 days.</p>
+  </section>
+  <section>
+    <h2>In the app, right away</h2>
+    <p>In MyCal, go to Settings &gt; Delete Account and confirm. Deletion happens immediately and cannot be undone.</p>
+  </section>
+  <section>
+    <h2>What is deleted?</h2>
+    <p>Your profile and e-mail address; meal, water, weight and measurement entries; cycle and pregnancy entries; workout, step and challenge data; photos, voice recordings, messages and posts.</p>
+  </section>
+  <section>
+    <h2>What may remain?</h2>
+    <p>Foods you added to the shared food list may stay without any record of who added them. The store you bought from (Google Play or the App Store) keeps payment records under its own rules. Records written to Health Connect can be deleted in the Health Connect app.</p>
+  </section>
+  <section>
+    <h2>If you have a subscription</h2>
+    <p>Deleting your account does not cancel a subscription. Cancel it first so you are not charged: on Android, Google Play &gt; Profile &gt; Payments &amp; subscriptions &gt; Subscriptions; on iPhone, Settings &gt; your name &gt; Subscriptions.</p>
+  </section>
+  </div>
+
+  <footer>
+    <span>MyCal · <a href="privacy-policy.html" style="color:inherit">Gizlilik Politikası / Privacy Policy</a></span>
+    <span><a href="mailto:mycalfitt@gmail.com" style="color:inherit">mycalfitt@gmail.com</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
