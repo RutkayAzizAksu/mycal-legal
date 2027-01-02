@@ -317,7 +317,7 @@
 
     <p class="doc-meta">
       <span data-lang="tr">Yürürlük tarihi:</span><span data-lang="en">Effective date:</span>
-      <strong> 1 Ocak 2027 / January 1, 2027</strong>
+      <strong> 2 Ocak 2027 / January 2, 2027</strong>
     </p>
 
     <p class="intro" data-lang="tr">
@@ -438,7 +438,7 @@
       <p data-lang="en">MyCal relies on the following services to operate. Each only receives the data it needs for its specific function:</p>
       <ul data-lang="tr">
         <li><strong>Supabase</strong> — hesap girişi, veritabanı ve fotoğraf depolama altyapımız</li>
-        <li><strong>Google (Gemini)</strong> ve <strong>Groq</strong> — yapay zeka özellikleri (fotoğraf, menü ve etiket analizi, sesli kayıt, asistan, antrenman yorumu, döngü ve gebelik asistanı) için yalnızca ilgili isteğin fotoğraf/metni/sayıları işlenir (ABD)</li>
+        <li><strong>Google (Gemini)</strong> ve <strong>Groq</strong> — yapay zeka özellikleri (Gemini ve Groq: fotoğraf, menü ve etiket analizi, sesli kayıt, antrenman yorumu; yalnızca Groq: asistan, döngü ve gebelik asistanı) için yalnızca ilgili isteğin fotoğraf/metni/sayıları işlenir (ABD)</li>
         <li><strong>Apple</strong> — Apple Haritalar (yürüyüş rotası hesabı), Apple Sağlık ve Apple Watch; bu hizmetler Apple'ın kendi gizlilik politikasına tabidir</li>
         <li><strong>OpenStreetMap yönlendirme servisi (routing.openstreetmap.de)</strong> — bisiklet ve yürüyüş rotası hesabı için yalnızca rotanın koordinatları, sunucumuz üzerinden iletilir; kimliğin iletilmez</li>
         <li><strong>RevenueCat</strong> — App Store/Play Store abonelik durumunun yönetimi</li>
@@ -449,7 +449,7 @@
       </ul>
       <ul data-lang="en">
         <li><strong>Supabase</strong> — our authentication, database, and photo storage infrastructure</li>
-        <li><strong>Google (Gemini)</strong> and <strong>Groq</strong> — AI features (photo, menu and label analysis, voice logging, the assistant, the training insight, the cycle and pregnancy assistant); only the photo/text/numbers of that request are processed (US)</li>
+        <li><strong>Google (Gemini)</strong> and <strong>Groq</strong> — AI features (Gemini and Groq: photo, menu and label analysis, voice logging, the training insight; Groq only: the assistant, the cycle and pregnancy assistant); only the photo/text/numbers of that request are processed (US)</li>
         <li><strong>Apple</strong> — Apple Maps (walking route calculation), Apple Health and Apple Watch; these are governed by Apple's own privacy policy</li>
         <li><strong>OpenStreetMap routing service (routing.openstreetmap.de)</strong> — only the coordinates of the route are sent, through our server, to calculate cycling and walking routes; your identity is not sent</li>
         <li><strong>RevenueCat</strong> — manages App Store/Play Store subscription status</li>
@@ -462,8 +462,8 @@
 
     <section class="card" id="ai">
       <h2><span class="num">04</span><span data-lang="tr">Yapay Zeka ile Fotoğraf Analizi</span><span data-lang="en">AI Photo Analysis</span></h2>
-      <p data-lang="tr">Bir yemek fotoğrafı gönderdiğinde, fotoğraf işlenmek üzere Google'ın Gemini modeline (gerekirse yedek olarak Groq'a) iletilir ve tahmini kalori/makro değerleri döndürülür. Bu öneri her zaman günlüğüne eklenmeden önce senin onayına/düzenlemene sunulur — otomatik olarak kaydedilmez. Fotoğraflar, güvenli ve yalnızca sana ait bir depolama alanında saklanır.</p>
-      <p data-lang="en">When you submit a meal photo, it is sent to Google's Gemini model (or Groq as a fallback) for processing and returns an estimated calorie/macro breakdown. This suggestion is always shown to you to review and edit before it's logged — it's never saved automatically. Photos are stored in a private storage location accessible only to you.</p>
+      <p data-lang="tr">Bir yemek fotoğrafı gönderdiğinde, fotoğraf işlenmek üzere Google'ın Gemini modeline (gerekirse yedek olarak Groq'a) iletilir ve tahmini kalori/makro değerleri döndürülür. Gemini'nin ücretsiz planını kullanıyoruz: Google, bu plana gönderilen fotoğraf ve metinleri kendi ürünlerini geliştirmek için kullanabilir ve bunları insan inceleyiciler görebilir. Bu yüzden yemek fotoğraflarına ve öğün kayıtlarına ad, yüz veya belge gibi kişisel bilgiler ekleme. Asistana yazdıkların Gemini'ye değil, yalnızca Groq'a iletilir. Avrupa Ekonomik Alanı, İsviçre veya Birleşik Krallık'taki üyelerin ve doğum tarihine göre 18 yaşından küçük üyelerin istekleri Gemini'ye gönderilmez, yalnızca Groq'a iletilir. Bu öneri her zaman günlüğüne eklenmeden önce senin onayına/düzenlemene sunulur — otomatik olarak kaydedilmez. Fotoğraflar, güvenli ve yalnızca sana ait bir depolama alanında saklanır.</p>
+      <p data-lang="en">When you submit a meal photo, it is sent to Google's Gemini model (or Groq as a fallback) for processing and returns an estimated calorie/macro breakdown. We use Gemini's free plan: Google may use photos and text sent to this plan to improve its own products, and human reviewers may see them. So do not include personal information such as names, faces or documents in your meal photos and meal entries. What you write to the assistant goes only to Groq, not to Gemini. Requests from members in the European Economic Area, Switzerland or the United Kingdom, and from members under 18 by their date of birth, are not sent to Gemini; they go to Groq only. This suggestion is always shown to you to review and edit before it's logged — it's never saved automatically. Photos are stored in a private storage location accessible only to you.</p>
     </section>
 
     <section class="card" id="location-health">
@@ -478,8 +478,8 @@
       <p data-lang="en"><strong>Health Connect (Android).</strong> Used only if you allow it, and you can grant each permission separately. <strong>What we read:</strong> steps, workouts, distance, active and total calories (to show your daily movement and workouts, add them to your calorie target and count them in challenges you join), sleep and resting heart rate (to fill in the weekly check-in). If you also allow access to past data, workouts older than 30 days are listed. <strong>What we write:</strong> the nutrition of your meals, water, workouts you record with MyCal (route, distance, calories) and, if you choose, your period days. Routes recorded by other apps are read only if you allow it for that workout. Your daily step total, the values you save in a check-in and the summaries of features you join are stored on our servers as described in this policy and shared only with the friends or the expert you choose. We do not sell Health Connect data or use it for advertising, credit decisions or anything other than the features the app offers you. You can remove the permissions and delete MyCal's records at any time in your phone's Health Connect settings. MyCal's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</p>
       <p data-lang="tr"><strong>Spor ve sosyal özellikler.</strong> Meydan okumalara katılırsan günlük toplam km, antrenman ve dakika değerlerin katılımcılarla paylaşılır. Akışta paylaştığın bir antrenmanda yalnızca spor türü, mesafe, süre ve kalori görünür (rota görünmez). Segment oluşturursan rotanın seçtiğin kesiti ve sürelerin davet ettiğin kişilere görünür; segmenti herkese açık yaparsan adınla birlikte tüm kullanıcılara görünür. Segmentleri şikayet edebilirsin; iki farklı kullanıcı şikayet ettiğinde segment herkesten gizlenir. Kuvvet günlüğün yalnızca sana görünür.</p>
       <p data-lang="en"><strong>Sports and social features.</strong> If you join challenges, your daily totals of km, workouts and minutes are shared with the participants. A workout you share to the feed shows only the sport, distance, time and calories (never the route). If you create a segment, the stretch of route you pick and the times are visible to the people you invite; if you make it public it is visible, with your name, to all users. You can report segments; once two different users report one it is hidden from everyone. Your strength log is visible only to you.</p>
-      <p data-lang="tr"><strong>Yapay zeka.</strong> Antrenman yorumu için yalnızca haftalık toplam sayılar (km, antrenman sayısı, dakika, tempo) gönderilir. Döngü ve gebelik asistanına yazdığın soru yanıt üretmek için Google Gemini veya Groq'a iletilir ve sunucumuzda saklanmaz. Yanıtlar genel bilgidir, tıbbi tavsiye değildir.</p>
-      <p data-lang="en"><strong>AI.</strong> For the training insight only weekly totals (km, number of workouts, minutes, pace) are sent. The question you write to the cycle and pregnancy assistant is sent to Google Gemini or Groq to produce an answer and is not stored on our servers. Answers are general information, not medical advice.</p>
+      <p data-lang="tr"><strong>Yapay zeka.</strong> Antrenman yorumu için yalnızca haftalık toplam sayılar (km, antrenman sayısı, dakika, tempo) gönderilir. Döngü ve gebelik asistanına yazdığın soru yanıt üretmek için yalnızca Groq'a iletilir ve sunucumuzda saklanmaz. Yanıtlar genel bilgidir, tıbbi tavsiye değildir.</p>
+      <p data-lang="en"><strong>AI.</strong> For the training insight only weekly totals (km, number of workouts, minutes, pace) are sent. The question you write to the cycle and pregnancy assistant is sent only to Groq to produce an answer and is not stored on our servers. Answers are general information, not medical advice.</p>
     </section>
 
     <section class="card" id="community">
